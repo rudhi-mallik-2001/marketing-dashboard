@@ -1,0 +1,393 @@
+
+
+/* Table panel specifics */
+.table-panel {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Make table scrollable if large */
+.table-panel .table-scroll {
+  overflow: auto;
+  max-height: 560px;
+  border-radius: 8px;
+}
+
+/* Table style (simple, readable) */
+.table-panel table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 720px;
+}
+.table-panel table.data-table thead th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #333;
+  background: #fafbfc;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.table-panel table.data-table tbody td {
+  padding: 10px 12px;
+  border-top: 1px solid #f0f2f5;
+}
+.table-panel table.data-table tbody tr:hover {
+  background: rgba(11, 116, 255, 0.03);
+}
+
+/* Chart panel */
+.chart-panel {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Data grid (card) view — hidden in list by default) */
+.table-panel .data-grid {
+  display: none; /* shown in grid layout */
+  gap: 12px;
+}
+.table-panel .data-card {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #eceff3;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(19, 24, 31, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 80px;
+}
+.table-panel .data-card .title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #111827;
+}
+.table-panel .data-card .meta {
+  font-size: 13px;
+  color: #556;
+}
+
+/* Small niceties: disabled button */
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chart-container {
+  padding: 16px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+
+/* Grid for desktop */
+.dashboard-grid {
+  display: flex;
+  gap: 16px;
+}
+
+/* Left (table) and right (charts) layout */
+.dashboard-table-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-charts-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+/* TABLE SCROLL ONLY THE TABLE */
+.table-scroll-area {
+  overflow-x: auto;   /* horizontal scroll only */
+  overflow-y: visible;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    flex-direction: column; /* stack vertically */
+  }
+
+  .dashboard-charts-wrapper {
+    order: 1; /* show charts first on mobile */
+  }
+
+  .dashboard-table-wrapper {
+    order: 2; /* then table */
+  }
+
+  .table-scroll-area {
+    max-height: 350px;  /* optional: scroll vertically too */
+    overflow-y: auto;
+  }
+}
+
+
+/* Wrapper */
+.pagination-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* Prev / Next buttons */
+.pagination-btn {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #000;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Page number container */
+.pagination-pages {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Page number buttons */
+.pagination-page-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  min-width: 36px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+/* Active page */
+.pagination-page-btn.active {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+/* Hover effect */
+.pagination-page-btn:hover,
+.pagination-btn:hover:not(:disabled) {
+  background: #eaeaea;
+}
+
+/* Responsive: small screens */
+@media (max-width: 600px) {
+  .pagination-wrapper {
+    justify-content: center;
+  }
+
+  .pagination-btn,
+  .pagination-page-btn {
+    padding: 6px 8px;
+    font-size: 12px;
+    min-width: 30px;
+  }
+}
+
+.loader-row td {
+  padding: 12px;
+}
+
+.loader-skeleton {
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(90deg, #e3e3e3 25%, #f3f3f3 50%, #e3e3e3 75%);
+  border-radius: 4px;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -100px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+
+/* ================================
+   LAYOUT
+================================ */
+.dashboard-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.left-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.right-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Table scroll only (NOT the chart) */
+.table-scroll-area {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* For small devices → stack vertically */
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+  .right-section {
+    width: 100%;
+  }
+}
+  
+
+/* ================================
+   TABLE STYLES
+================================ */
+.data-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e5e5;
+  white-space: nowrap;
+}
+
+.data-table th {
+  background: #f8f9fa;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.data-table tr:hover td {
+  background: #f4faff;
+}
+
+/* Skeleton loader rows */
+.skeleton-row {
+  height: 45px;
+  background: linear-gradient(90deg, #ececec, #f7f7f7, #ececec);
+  background-size: 200% 100%;
+  animation: skeletonLoading 1.5s infinite;
+}
+
+@keyframes skeletonLoading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+
+/* ================================
+   PAGINATION
+================================ */
+.pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.pagination-btn,
+.pagination-page-btn {
+  padding: 6px 12px;
+  background: #fff;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-page-btn.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.pagination-pages {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+
+/* ================================
+   FILTER PANEL
+================================ */
+.filter-panel {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+/* ================================
+   CHART PANEL
+================================ */
+.chart-panel {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #e5e5e5;
+}
+
+/* Prevent chart from shrinking */
+.chart-panel canvas,
+.chart-panel div {
+  width: 100% !important;
+}

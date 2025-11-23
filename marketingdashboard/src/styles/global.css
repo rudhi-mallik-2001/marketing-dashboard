@@ -1,0 +1,550 @@
+
+/* ===========================
+   GRID SYSTEM
+   =========================== */
+
+/* Row */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -12px;
+  margin-left: -12px;
+}
+
+/* Column base */
+[class^="col-"],
+[class*=" col-"] {
+  padding-right: 12px;
+  padding-left: 12px;
+  box-sizing: border-box;
+}
+
+/* ---------------  
+   Mobile First  
+   --------------- */
+
+/* col-1 to col-12 */
+.col-1 { width: 8.33%; }
+.col-2 { width: 16.66%; }
+.col-3 { width: 25%; }
+.col-4 { width: 33.33%; }
+.col-5 { width: 41.66%; }
+.col-6 { width: 50%; }
+.col-7 { width: 58.33%; }
+.col-8 { width: 66.66%; }
+.col-9 { width: 75%; }
+.col-10 { width: 83.33%; }
+.col-11 { width: 91.66%; }
+.col-12 { width: 100%; }
+
+/* ---------------  
+   Medium Devices  
+   768px+
+   --------------- */
+@media (min-width: 768px) {
+  .col-md-1 { width: 8.33%; }
+  .col-md-2 { width: 16.66%; }
+  .col-md-3 { width: 25%; }
+  .col-md-4 { width: 33.33%; }
+  .col-md-5 { width: 41.66%; }
+  .col-md-6 { width: 50%; }
+  .col-md-7 { width: 58.33%; }
+  .col-md-8 { width: 66.66%; }
+  .col-md-9 { width: 75%; }
+  .col-md-10 { width: 83.33%; }
+  .col-md-11 { width: 91.66%; }
+  .col-md-12 { width: 100%; }
+}
+
+/* ---------------  
+   Large Devices  
+   992px+
+   --------------- */
+@media (min-width: 992px) {
+  .col-lg-1 { width: 8.33%; }
+  .col-lg-2 { width: 16.66%; }
+  .col-lg-3 { width: 25%; }
+  .col-lg-4 { width: 33.33%; }
+  .col-lg-5 { width: 41.66%; }
+  .col-lg-6 { width: 50%; }
+  .col-lg-7 { width: 58.33%; }
+  .col-lg-8 { width: 66.66%; }
+  .col-lg-9 { width: 75%; }
+  .col-lg-10 { width: 83.33%; }
+  .col-lg-11 { width: 91.66%; }
+  .col-lg-12 { width: 100%; }
+}
+
+/* ----------------------------------
+   DISPLAY UTILITIES
+---------------------------------- */
+.d-block {
+  display: block;
+}
+.d-inline {
+  display: inline;
+}
+.d-inline-block {
+  display: inline-block;
+}
+.d-flex {
+  display: flex;
+}
+.d-inline-flex {
+  display: inline-flex;
+}
+.d-none {
+  display: none;
+}
+
+/* ----------------------------------
+   FLEX UTILITIES
+---------------------------------- */
+.flex-row {
+  flex-direction: row;
+}
+.flex-column {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+.justify-content-start {
+  justify-content: flex-start;
+}
+.justify-content-end {
+  justify-content: flex-end;
+}
+.justify-content-center {
+  justify-content: center;
+}
+.justify-content-between {
+  justify-content: space-between;
+}
+.justify-content-around {
+  justify-content: space-around;
+}
+.justify-content-evenly {
+  justify-content: space-evenly;
+}
+
+.align-items-start {
+  align-items: flex-start;
+}
+.align-items-center {
+  align-items: center;
+}
+.align-items-end {
+  align-items: flex-end;
+}
+
+.align-self-start {
+  align-self: flex-start;
+}
+.align-self-center {
+  align-self: center;
+}
+.align-self-end {
+  align-self: flex-end;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+}
+.flex-grow-0 {
+  flex-grow: 0;
+}
+
+/* ----------------------------------
+   SPACING UTILITIES (margin + padding)
+   p-0 to p-5, m-0 to m-5
+---------------------------------- */
+
+:root {
+  --sp-0: 0;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+}
+
+.p-0 {
+  padding: var(--sp-0);
+}
+.p-1 {
+  padding: var(--sp-1);
+}
+.p-2 {
+  padding: var(--sp-2);
+}
+.p-3 {
+  padding: var(--sp-3);
+}
+.p-4 {
+  padding: var(--sp-4);
+}
+.p-5 {
+  padding: var(--sp-5);
+}
+
+.px-1 {
+  padding-left: var(--sp-1);
+  padding-right: var(--sp-1);
+}
+.py-1 {
+  padding-top: var(--sp-1);
+  padding-bottom: var(--sp-1);
+}
+
+.m-0 {
+  margin: var(--sp-0);
+}
+.m-1 {
+  margin: var(--sp-1);
+}
+.m-2 {
+  margin: var(--sp-2);
+}
+.m-3 {
+  margin: var(--sp-3);
+}
+.m-4 {
+  margin: var(--sp-4);
+}
+.m-5 {
+  margin: var(--sp-5);
+}
+
+.mx-1 {
+  margin-left: var(--sp-1);
+  margin-right: var(--sp-1);
+}
+.my-1 {
+  margin-top: var(--sp-1);
+  margin-bottom: var(--sp-1);
+}
+
+.mt-1 {
+  margin-top: var(--sp-1);
+}
+.mt-2 {
+  margin-top: var(--sp-2);
+}
+.mt-3 {
+  margin-top: var(--sp-3);
+}
+.mt-4 {
+  margin-top: var(--sp-4);
+}
+
+.mb-1 {
+  margin-bottom: var(--sp-1);
+}
+.mb-2 {
+  margin-bottom: var(--sp-2);
+}
+.mb-3 {
+  margin-bottom: var(--sp-3);
+}
+.mb-4 {
+  margin-bottom: var(--sp-4);
+}
+
+
+/* ----------------------------------
+   WIDTH & HEIGHT
+---------------------------------- */
+.w-100 {
+  width: 100%;
+}
+.w-50 {
+  width: 50%;
+}
+.w-25 {
+  width: 25%;
+}
+.w-45{
+  width: 45%;
+}
+.w-75 {
+  width: 75%;
+}
+
+.h-100 {
+  height: 100%;
+}
+.h-50 {
+  height: 50%;
+}
+
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+/* ----------------------------------
+   TEXT UTILITIES
+---------------------------------- */
+.text-center {
+  text-align: center;
+}
+.text-start {
+  text-align: left;
+}
+.text-end {
+  text-align: right;
+}
+
+.text-bold {
+  font-weight: 700;
+}
+.text-medium {
+  font-weight: 500;
+}
+.text-light {
+  font-weight: 300;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+/* ----------------------------------
+   COLORS
+---------------------------------- */
+.text-primary {
+  color: #0d6efd;
+}
+.text-danger {
+  color: #dc3545;
+}
+.text-success {
+  color: #198754;
+}
+.text-warning {
+  color: #ffc107;
+}
+.text-muted {
+  color: #6c757d;
+}
+.text-dark{
+  color: #000;
+}
+
+.bg-primary {
+  background: #0d6efd;
+  color: #fff;
+}
+.bg-danger {
+  background: #dc3545;
+  color: #fff;
+}
+.bg-success {
+  background: #198754;
+  color: #fff;
+}
+.bg-warning {
+  background: #ffc107;
+}
+.bg-light {
+  background: #f8f9fa;
+}
+.bg-dark {
+  background: #212529;
+  color: #fff;
+}
+
+/* ----------------------------------
+   BORDER & RADIUS
+---------------------------------- */
+.border {
+  border: 1px solid #ddd;
+}
+.border-0 {
+  border: none;
+}
+
+.rounded {
+  border-radius: 6px;
+}
+.rounded-pill {
+  border-radius: 50px;
+}
+.rounded-circle {
+  border-radius: 50%;
+}
+
+/* ----------------------------------
+   GAP (Flex / Grid)
+---------------------------------- */
+.gap-1 {
+  gap: 4px;
+}
+.gap-2 {
+  gap: 8px;
+}
+.gap-3 {
+  gap: 12px;
+}
+.gap-4 {
+  gap: 16px;
+}
+
+/* ----------------------------------
+   POSITION
+---------------------------------- */
+.position-relative {
+  position: relative;
+}
+.position-absolute {
+  position: absolute;
+}
+.position-fixed {
+  position: fixed;
+}
+.top-0 {
+  top: 0;
+}
+.bottom-0 {
+  bottom: 0;
+}
+.start-0 {
+  left: 0;
+}
+.end-0 {
+  right: 0;
+}
+
+.overflow-hidden{
+  overflow: hidden;
+}
+/* ----------------------------------
+   BUTTON UTILITIES
+---------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-size: 14px;
+  background: #e9ecef;
+}
+
+.btn-primary {
+  background: #0d6efd !important;
+  color: #fff;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+.btn-outline {
+  background: none;
+  border-color: #ccc;
+}
+
+/* Default Select Style */
+.select-field {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+
+  background-color: #fff;
+  color: #333;
+  
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  outline: none;
+  cursor: pointer;
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* On focus */
+.select-field:focus {
+  border-color: #149ec2;
+  box-shadow: 0 0 0 2px rgba(20, 158, 194, 0.2);
+}
+
+/* Disabled state */
+.select-field:disabled {
+  background-color: #f4f4f4;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Optional: style options */
+.select-field option {
+  padding: 8px;
+}
+
+
+/* --------------------------
+   TABLE WRAPPER
+--------------------------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* --------------------------
+   TABLE HEADER
+--------------------------- */
+.table-header-cell {
+  background: #f3f4f6;
+  color: #333;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 2px solid #e5e7eb;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease;
+}
+
+.table-header-cell:hover {
+  background: #e2e8f0;
+}
+
+/* --------------------------
+   TABLE BODY
+--------------------------- */
+.table-row {
+  transition: background 0.25s ease;
+}
+
+/* Alternate row colors */
+.table-row:nth-child(odd) {
+  background: #ffffff;
+}
+
+.table-row:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* Hover effect */
+.table-row:hover {
+  background: #e0f2fe;  /* Light sky-blue */
+}
+
+/* --------------------------
+   TABLE DATA CELL
+--------------------------- */
+.table-data-cell {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #444;
+}
